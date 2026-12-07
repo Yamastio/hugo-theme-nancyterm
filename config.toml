@@ -1,0 +1,9 @@
+# Defaults inherited by sites using NancyTerm. Site configuration takes priority.
+[params]
+  terminalTitle = "terminal@nancyterm"
+  prompt = "visitor@nancyterm:~$"
+  showStats = true
+  asciiArt = ""
+
+[module.hugoVersion]
+  min = "0.165.0"

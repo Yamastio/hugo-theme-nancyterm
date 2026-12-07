@@ -67,6 +67,49 @@ The generated site is written to `exampleSite/public/` and is ignored by Git.
 
 ## Install in a Hugo site
 
+Choose one installation method. All methods use the shared site configuration
+below. See [the installation guide](docs/getting-started.md) for updates and details.
+
+### Method 1: Hugo Modules
+
+Requires Go 1.22 or newer in addition to Hugo.
+
+```bash
+hugo new site my-site
+cd my-site
+hugo mod init example.org/my-site
+```
+
+Add this to `hugo.toml` (do not also set `theme = "nancyterm"`):
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/Yamastio/hugo-theme-nancyterm"
+```
+
+Then run `hugo mod get github.com/Yamastio/hugo-theme-nancyterm@main` and
+`hugo server`. Commit your site's `go.mod` and `go.sum` when generated.
+
+### Method 2: Git submodule
+
+```bash
+hugo new site my-site
+cd my-site
+git init
+git submodule add https://github.com/Yamastio/hugo-theme-nancyterm.git themes/nancyterm
+```
+
+Set `theme = "nancyterm"` in your site's `hugo.toml`.
+
+### Method 3: Download ZIP
+
+Download the repository using GitHub's **Code → Download ZIP**, extract it into
+`themes/nancyterm/`, and set `theme = "nancyterm"`. Ensure `theme.toml` is directly
+inside that directory, rather than inside an extra nested folder.
+
+### Shared configuration
+
 Copy this repository into your site's `themes/nancyterm/` directory. Alternatively,
 add your published repository as a Git submodule at that path.
 
@@ -75,7 +118,7 @@ Set these values in your site's configuration:
 ```toml
 baseURL = "https://example.com/"
 title = "NancyTerm"
-theme = "nancyterm"
+theme = "nancyterm" # Submodule/ZIP only; omit for Hugo Modules
 
 [params]
   description = "My projects, notes, and technical writing"

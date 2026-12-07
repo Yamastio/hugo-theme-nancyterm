@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22.x'
+          cache: false
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.165.0'
@@ -34,3 +38,6 @@ jobs:
       - name: Build example site
         working-directory: hugo-theme-nancyterm
         run: hugo --source exampleSite --themesDir ../.. --panicOnWarning
+      - name: Test fresh site installations
+        working-directory: hugo-theme-nancyterm
+        run: bash tests/install-smoke.sh

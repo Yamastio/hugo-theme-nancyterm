@@ -20,6 +20,39 @@ Visit http://localhost:1313/. The preview uses the content and configuration in
 
 ## Install into your own site
 
+### Option A: Hugo Modules
+
+Install Go 1.22+ and Hugo, then:
+
+```bash
+hugo new site my-site
+cd my-site
+hugo mod init example.org/my-site
+```
+
+Add to the site's `hugo.toml`:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/Yamastio/hugo-theme-nancyterm"
+```
+
+Do not set a local `theme` name with this method. Add the shared params, markup,
+and output settings from the [README](../README.md#shared-configuration), then run:
+
+```bash
+hugo mod get github.com/Yamastio/hugo-theme-nancyterm@main
+hugo server
+```
+
+`example.org/my-site` is a sample identity for your site's module; replace it with
+your own repository path if desired. Commit generated `go.mod` and `go.sum`.
+Updates use the same `hugo mod get ...@main` command. Once release tags exist,
+replace `main` with a published version to select that release.
+
+### Option B: Git submodule
+
 ```bash
 hugo new site my-site
 cd my-site
@@ -37,6 +70,28 @@ theme = "nancyterm"
 ```
 
 Customize the identity and menu using the [configuration guide](configuration.md).
+
+When cloning a site that already uses a submodule, use `git clone --recurse-submodules`
+or run `git submodule update --init --recursive` after cloning.
+Update the theme with `git submodule update --remote themes/nancyterm`, then
+review and commit the changed submodule reference in your site repository.
+
+### Option C: Download ZIP
+
+Use **Code → Download ZIP** on the GitHub theme repository. Extract the theme to
+`themes/nancyterm/` and follow the same configuration as the submodule method.
+ZIP installations are updated by replacing the theme directory. Keep your
+customizations in your site's templates and static files rather than editing
+the installed theme directly.
+
+### Repository layout
+
+The root `go.mod` identifies the theme for Hugo Modules. Root `config.toml` carries
+theme defaults and the Hugo version requirement. `exampleSite/config.toml` is
+the runnable demo configuration; your own site uses its own `hugo.toml`.
+Published content, menu entries, and branding belong to the consuming site.
+Set `[outputs]` and `[markup.highlight]` explicitly as shown in the README;
+the installation tests verify those site settings for both loading methods.
 
 ## Add content
 
