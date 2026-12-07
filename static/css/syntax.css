@@ -1,0 +1,258 @@
+/* Syntax Highlighting - VS Code Dark+ inspired */
+
+.chroma {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* Error */
+.chroma .err {
+    color: var(--accent-error);
+}
+
+/* Line Numbers */
+.chroma .lnt,
+.chroma .ln {
+    color: var(--text-muted);
+    margin-right: 10px;
+}
+
+/* Keywords */
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt {
+    color: #569cd6;
+}
+
+/* Names */
+.chroma .n {
+    color: #9cdcfe;
+}
+
+.chroma .na {
+    color: #9cdcfe;
+}
+
+.chroma .nb {
+    color: #4ec9b0;
+}
+
+.chroma .nc {
+    color: #4ec9b0;
+}
+
+.chroma .nf {
+    color: #dcdcaa;
+}
+
+.chroma .nn {
+    color: #4ec9b0;
+}
+
+.chroma .nt {
+    color: #569cd6;
+}
+
+.chroma .nv {
+    color: #9cdcfe;
+}
+
+/* Literals */
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .sr,
+.chroma .s1,
+.chroma .ss {
+    color: #ce9178;
+}
+
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo {
+    color: #b5cea8;
+}
+
+/* Operators */
+.chroma .o,
+.chroma .ow {
+    color: #d4d4d4;
+}
+
+/* Punctuation */
+.chroma .p {
+    color: #d4d4d4;
+}
+
+/* Comments */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs {
+    color: #6a9955;
+    font-style: italic;
+}
+
+/* Generic */
+.chroma .gd {
+    color: #f48771;
+}
+
+.chroma .ge {
+    font-style: italic;
+}
+
+.chroma .gr {
+    color: #f48771;
+}
+
+.chroma .gh {
+    color: #569cd6;
+    font-weight: bold;
+}
+
+.chroma .gi {
+    color: #89d185;
+}
+
+.chroma .go {
+    color: var(--text-secondary);
+}
+
+.chroma .gp {
+    color: var(--accent-success);
+    font-weight: bold;
+}
+
+.chroma .gs {
+    font-weight: bold;
+}
+
+.chroma .gu {
+    color: #4ec9b0;
+    font-weight: bold;
+}
+
+.chroma .gt {
+    color: var(--accent-error);
+}
+
+/* Highlighted lines */
+.chroma .hl {
+    background-color: rgba(78, 201, 176, 0.1);
+    display: block;
+}
+
+/* Line numbers in table */
+.chroma .lntd {
+    vertical-align: top;
+    padding: 0;
+    margin: 0;
+    border: 0;
+}
+
+.chroma .lntable {
+    border-spacing: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    width: auto;
+    overflow: auto;
+    display: block;
+}
+
+/* Code block wrapper */
+.highlight {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.highlight pre {
+    margin: 0;
+}
+
+/* Copy button for code blocks */
+.highlight-copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    padding: 4px 8px;
+    font-size: 0.75rem;
+    border-radius: 3px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.highlight:hover .highlight-copy-btn {
+    opacity: 1;
+}
+
+.highlight-copy-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--accent-primary);
+}
+
+.highlight-copy-btn:active {
+    transform: scale(0.95);
+}
+
+/* Language label */
+.highlight-label {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+}
+
+/* Inline code */
+:not(pre) > code {
+    background: var(--bg-tertiary);
+    color: var(--accent-warning);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.875em;
+}
+
+/* Scrollbar styling for code blocks */
+.chroma::-webkit-scrollbar {
+    height: 8px;
+}
+
+.chroma::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+.chroma::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+.chroma::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}

@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="welcome-screen">
+    <div class="hero-banner">
+    <div class="hero-status">● CONNECTION ESTABLISHED <span>PERSONAL SHELL / 01</span></div>
+    {{ if .Site.Params.asciiArt }}
+    <pre class="ascii-art">{{ .Site.Params.asciiArt }}</pre>
+    {{ else }}
+    <pre class="ascii-art" aria-label="Terminal logo">╭──────────────╮
+│  &gt;_         │
+│     ▄▄▄▄▄   │
+╰──────────────╯</pre>
+    {{ end }}
+    <h1 class="hero-title">{{ .Site.Title }}<span aria-hidden="true">_</span></h1>
+    <p class="hero-caption">Ideas. Projects. Stories. One terminal.</p>
+    </div>
+    
+    <div class="welcome-message">
+        <p>Welcome to {{ .Site.Title }}</p>
+        {{ if .Site.Params.subtitle }}
+        <p class="subtitle">{{ .Site.Params.subtitle }}</p>
+        {{ end }}
+        <p class="hint">Type <span class="command-hint">help</span> to see available commands</p>
+        <p class="hint">Type <span class="command-hint">ls</span> to list contents</p>
+    </div>
+    
+    {{ if .Site.Params.showStats }}
+    <div class="stats">
+        <span>{{ len (where .Site.RegularPages "Type" "posts") }} posts</span>
+        <span>{{ len (where .Site.RegularPages "Type" "projects") }} projects</span>
+        <span>System ready</span>
+    </div>
+    {{ end }}
+</div>
+
+<!-- Hidden content for terminal navigation -->
+<div id="site-structure" style="display: none;">
+    {{ $posts := where .Site.RegularPages "Type" "posts" }}
+    {{ $projects := where .Site.RegularPages "Type" "projects" }}
+    
+    <div data-type="posts">
+        {{ range $posts }}
+        <div class="content-item" data-url="{{ .RelPermalink }}" data-title="{{ .Title }}" data-date="{{ .Date.Format "2006-01-02" }}">
+            {{ .Title }}
+        </div>
+        {{ end }}
+    </div>
+    
+    <div data-type="projects">
+        {{ range $projects }}
+        <div class="content-item" data-url="{{ .RelPermalink }}" data-title="{{ .Title }}" data-tags="{{ delimit .Params.tags ", " }}">
+            {{ .Title }}
+        </div>
+        {{ end }}
+    </div>
+    
+    <div data-type="pages">
+        {{ range .Site.Pages }}
+        {{ if not (in (slice "posts" "projects") .Type) }}
+        <div class="content-item" data-url="{{ .RelPermalink }}" data-title="{{ .Title }}">
+            {{ .Title }}
+        </div>
+        {{ end }}
+        {{ end }}
+    </div>
+</div>
+{{ end }}

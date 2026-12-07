@@ -1,0 +1,44 @@
+{{ define "main" }}
+<div class="list-page">
+    <div class="list-header">
+        <div class="breadcrumb">
+            <span class="prompt">{{ .Site.Params.prompt | default "visitor@nancyterm:~$" }}</span>
+            <span class="path">ls {{ .Type }}/</span>
+        </div>
+        <h1 class="list-title">{{ .Title }}</h1>
+        {{ if .Description }}
+        <p class="list-description">{{ .Description }}</p>
+        {{ end }}
+    </div>
+    
+    <div class="list-content">
+        {{ range .Pages.GroupByDate "2006" }}
+        <div class="year-group">
+            <h2 class="year-header">[{{ .Key }}]</h2>
+            <ul class="list-items">
+                {{ range .Pages }}
+                <li class="list-item">
+                    <a href="{{ .RelPermalink }}" class="item-link">
+                        <span class="item-date">{{ .Date.Format "01-02" }}</span>
+                        <span class="item-title">{{ .Title }}</span>
+                        {{ if .Params.tags }}
+                        <span class="item-tags">
+                            {{ range first 3 .Params.tags }}
+                            <span class="tag">#{{ . }}</span>
+                            {{ end }}
+                        </span>
+                        {{ end }}
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+    </div>
+    
+    <div class="list-hint">
+        <p>Type <span class="command-hint">cat &lt;title&gt;</span> to read a post</p>
+        <p>Type <span class="command-hint">back</span> to return home</p>
+    </div>
+</div>
+{{ end }}

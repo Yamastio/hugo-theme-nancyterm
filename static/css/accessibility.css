@@ -1,0 +1,17 @@
+.quick-nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+.quick-nav a { padding: .4rem 0; }
+:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 4px; }
+#terminal-input { min-width: 0; }
+#terminal-body, #terminal-output { min-height: 0; }
+.output-line { white-space: pre-wrap; overflow-wrap: anywhere; }
+.hint, .back-hint p, .list-hint p, .item-date { color: #aaa; }
+.highlight:focus-within .highlight-copy-btn { opacity: 1; }
+@media (max-width: 600px) {
+  .input-line { flex-wrap: wrap; }
+  .input-line .prompt { width: 100%; }
+  #terminal-container { min-height: 0; height: 94dvh; }
+  .highlight-copy-btn { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,11 @@
+# theme.toml template for a Hugo theme
+
+name = "NancyTerm"
+license = "MIT"
+description = "A modern, interactive terminal-style Hugo theme for personal websites"
+tags = ["terminal", "interactive", "portfolio", "blog", "modern", "developer"]
+features = ["command-based navigation", "syntax highlighting", "responsive", "ascii art", "search"]
+min_version = "0.165.0"
+
+[author]
+  name = "NancyTerm Contributors"

@@ -1,0 +1,57 @@
+{{ define "main" }}
+<article class="post-single">
+    <div class="post-header">
+        <div class="breadcrumb">
+            <span class="prompt">{{ .Site.Params.prompt | default "visitor@nancyterm:~$" }}</span>
+            <span class="path">cat {{ .Type }}/{{ .File.BaseFileName }}</span>
+        </div>
+        <h1 class="post-title">{{ .Title }}</h1>
+        <div class="post-meta">
+            {{ if .Date }}
+            <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+                {{ .Date.Format "2006-01-02 15:04" }}
+            </time>
+            {{ end }}
+            {{ if .Params.tags }}
+            <span class="separator">|</span>
+            <span class="tags">
+                {{ range .Params.tags }}
+                <span class="tag">#{{ . }}</span>
+                {{ end }}
+            </span>
+            {{ end }}
+            {{ if .ReadingTime }}
+            <span class="separator">|</span>
+            <span class="reading-time">{{ .ReadingTime }} min read</span>
+            {{ end }}
+        </div>
+    </div>
+    
+    <div class="post-content">
+        {{ .Content }}
+    </div>
+    
+    {{ if or .NextInSection .PrevInSection }}
+    <nav class="post-navigation">
+        <div class="nav-links">
+            {{ if .PrevInSection }}
+            <div class="nav-previous">
+                <span class="nav-label">← Previous</span>
+                <a href="{{ .PrevInSection.RelPermalink }}">{{ .PrevInSection.Title }}</a>
+            </div>
+            {{ end }}
+            {{ if .NextInSection }}
+            <div class="nav-next">
+                <span class="nav-label">Next →</span>
+                <a href="{{ .NextInSection.RelPermalink }}">{{ .NextInSection.Title }}</a>
+            </div>
+            {{ end }}
+        </div>
+    </nav>
+    {{ end }}
+    
+    <div class="back-hint">
+        <p>Type <span class="command-hint">back</span> or <span class="command-hint">cd ..</span> to return</p>
+    </div>
+</article>
+{{ end }}

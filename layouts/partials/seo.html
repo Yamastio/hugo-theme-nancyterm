@@ -1,0 +1,22 @@
+{{ $title := .Title }}
+{{ $description := .Description | default .Site.Params.description }}
+{{ $url := .Permalink }}
+{{ $image := "" }}
+
+{{ if .IsHome }}
+    {{ $title = .Site.Title }}
+{{ end }}
+
+<!-- Open Graph -->
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $description }}" />
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+<meta property="og:url" content="{{ $url }}" />
+{{ with $image }}<meta property="og:image" content="{{ . }}" />{{ end }}
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary{{ if $image }}_large_image{{ end }}" />
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $description }}" />
+{{ with .Site.Params.social.twitter }}<meta name="twitter:site" content="@{{ . }}" />{{ end }}
+{{ with $image }}<meta name="twitter:image" content="{{ . }}" />{{ end }}

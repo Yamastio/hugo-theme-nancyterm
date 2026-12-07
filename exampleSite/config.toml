@@ -1,0 +1,75 @@
+baseURL = "https://example.com/"
+title = "NancyTerm"
+locale = "en-us"
+theme = "hugo-theme-nancyterm"
+
+# Pagination
+paginate = 10
+
+# Syntax highlighting
+[markup]
+  [markup.highlight]
+    anchorLineNos = false
+    codeFences = true
+    guessSyntax = true
+    hl_Lines = ""
+    lineAnchors = ""
+    lineNoStart = 1
+    lineNos = false
+    lineNumbersInTable = true
+    noClasses = false
+    style = "monokai"
+    tabWidth = 4
+
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+# Outputs
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# Params
+[params]
+  description = "A modern interactive terminal-style personal website"
+  subtitle = "Developer | Writer | Maker"
+  terminalTitle = "terminal@nancyterm"
+  prompt = "visitor@nancyterm:~$"
+  showStats = true
+  
+  # ASCII Art - customize this!
+  asciiArt = "" # Empty uses the built-in modern terminal emblem.
+
+  # Social links (optional)
+  [params.social]
+    github = "yourusername"
+    twitter = "yourusername"
+    linkedin = "yourusername"
+    email = "your@email.com"
+
+# Menu
+[menu]
+  [[menu.main]]
+    name = "Home"
+    url = "/"
+    weight = 1
+  
+  [[menu.main]]
+    name = "Posts"
+    url = "/posts/"
+    weight = 2
+  
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 3
+  
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 4
+  
+  [[menu.main]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 5

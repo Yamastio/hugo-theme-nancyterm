@@ -1,0 +1,27 @@
+{{ if .Site.Params.social }}
+<div class="social-links">
+    {{ with .Site.Params.social.github }}
+    <a href="https://github.com/{{ . }}" target="_blank" rel="noopener noreferrer" title="GitHub">
+        <span>GitHub</span>
+    </a>
+    {{ end }}
+    
+    {{ with .Site.Params.social.twitter }}
+    <a href="https://twitter.com/{{ . }}" target="_blank" rel="noopener noreferrer" title="Twitter">
+        <span>Twitter</span>
+    </a>
+    {{ end }}
+    
+    {{ with .Site.Params.social.linkedin }}
+    <a href="https://linkedin.com/in/{{ . }}" target="_blank" rel="noopener noreferrer" title="LinkedIn">
+        <span>LinkedIn</span>
+    </a>
+    {{ end }}
+    
+    {{ with .Site.Params.social.email }}
+    <a href="mailto:{{ . }}" title="Email">
+        <span>Email</span>
+    </a>
+    {{ end }}
+</div>
+{{ end }}
