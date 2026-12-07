@@ -6,6 +6,29 @@ NancyTerm brings command-based navigation to a personal website, technical blog,
 or developer portfolio. Built with vanilla JavaScript and CSS, it pairs a
 cybersecurity-console aesthetic with static, directly accessible content pages.
 
+**[Documentation](docs/README.md)** · **[Getting started](docs/getting-started.md)** · **[Configuration](docs/configuration.md)** · **[Terminal guide](docs/terminal.md)**
+
+![NancyTerm homepage with navy console, terminal banner, and quick commands](docs/images/Homepage.png)
+
+<details>
+<summary>More screenshots: command help, articles, and reading mode</summary>
+
+### Compact command reference
+
+![Command help with clickable examples and collapsible guides](docs/images/Help.png)
+
+### Article views
+
+![NancyTerm article view](docs/images/Post1.png)
+
+![Additional article view in the terminal interface](docs/images/Post2.png)
+
+### Reading mode
+
+![Article reading mode with syntax highlighting](docs/images/Reading-mode.png)
+
+</details>
+
 ## Features
 
 - Navy and cyan console with a customizable banner, prompt, and title.
