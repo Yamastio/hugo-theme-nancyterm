@@ -84,6 +84,16 @@
         animatePageLoad();
     }
     
+    function getCodeToolbar(block) {
+        let toolbar = block.querySelector('.highlight-toolbar');
+        if (!toolbar) {
+            toolbar = document.createElement('div');
+            toolbar.className = 'highlight-toolbar';
+            block.prepend(toolbar);
+        }
+        return toolbar;
+    }
+
     // Add copy button to code blocks
     function addCopyButtons() {
         document.querySelectorAll('.highlight').forEach((block) => {
@@ -91,6 +101,7 @@
             
             const button = document.createElement('button');
             button.className = 'highlight-copy-btn';
+            button.type = 'button';
             button.textContent = 'Copy';
             
             button.addEventListener('click', async () => {
@@ -111,8 +122,7 @@
                 }
             });
             
-            block.style.position = 'relative';
-            block.appendChild(button);
+            getCodeToolbar(block).appendChild(button);
         });
     }
     
@@ -129,7 +139,7 @@
                     const label = document.createElement('span');
                     label.className = 'highlight-label';
                     label.textContent = lang;
-                    block.appendChild(label);
+                    getCodeToolbar(block).prepend(label);
                 }
             }
         });

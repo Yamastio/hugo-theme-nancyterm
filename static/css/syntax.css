@@ -188,11 +188,22 @@
     margin: 0;
 }
 
+.highlight-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 3px 3px 0 0;
+}
+
 /* Copy button for code blocks */
 .highlight-copy-btn {
-    position: absolute;
-    top: 8px;
-    right: 8px;
+    margin-left: auto;
+    flex-shrink: 0;
     background: var(--bg-secondary);
     color: var(--text-secondary);
     border: 1px solid var(--border-color);
@@ -219,9 +230,8 @@
 
 /* Language label */
 .highlight-label {
-    position: absolute;
-    top: 8px;
-    left: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     background: var(--bg-secondary);
     color: var(--text-muted);
     padding: 2px 8px;
