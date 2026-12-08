@@ -8,6 +8,9 @@
 
 ## Preview the theme
 
+Try the **[live demo](https://term.nancynesia.com/)** without installing anything.
+To run a local preview:
+
 ```bash
 git clone https://github.com/Yamastio/hugo-theme-nancyterm.git
 cd hugo-theme-nancyterm

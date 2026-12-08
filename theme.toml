@@ -4,6 +4,7 @@ name = "NancyTerm"
 license = "MIT"
 licenselink = "https://github.com/Yamastio/hugo-theme-nancyterm/blob/main/LICENSE"
 homepage = "https://github.com/Yamastio/hugo-theme-nancyterm"
+demosite = "https://term.nancynesia.com/"
 description = "A modern, interactive terminal-style Hugo theme for personal websites"
 tags = ["terminal", "interactive", "portfolio", "blog", "modern", "developer"]
 features = ["command-based navigation", "syntax highlighting", "responsive", "ascii art", "search"]
